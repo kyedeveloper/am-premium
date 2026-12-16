@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZUKAI TERMINAL — aktivasi premium Alight Motion</title>
-<meta name="description" content="Dua kolom, satu tombol. Magic link dispatch, antrian massal, lab workspace, kuota di server.">
+<meta name="description" content="Dua kolom, satu tombol. Kirim magic link, tempel, inject.">
 <meta name="theme-color" content="#ece8de">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
   <div class="announce" id="announce" hidden></div>
 
   <div class="top">
-    <a class="brand" href="#atas"><span class="mark serif">z</span>ZUKAI TERMINAL<small id="ver">v9.0.1</small></a>
+    <a class="brand" href="#atas"><span class="mark serif">z</span>ZUKAI TERMINAL</a>
     <nav class="nav">
       <a href="#kapabilitas">kapabilitas</a>
       <a href="#konsol">konsol</a>
@@ -61,34 +61,30 @@
   <section class="sec" id="kapabilitas">
     <div class="sec-head">
       <div><p class="lbl rv">01 — kapabilitas</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Dibangun buat dipakai, bukan dipamerin.</h2></div>
-      <p class="lbl rv" style="max-width:20ch;--d:90ms">tiap bagian punya satu tugas jelas</p>
     </div>
     <ol class="caps">
       <li class="rv"><span class="n">01</span><div><h3>Magic link dispatch</h3><p><span class="mono">POST /api/magic-link</span> — 40 / jam per IP.</p></div></li>
       <li class="rv" style="--d:50ms"><span class="n">02</span><div><h3>Bulk antrian</h3><p>Maks 30 email, jeda 1,2 detik, status per baris.</p></div></li>
       <li class="rv" style="--d:100ms"><span class="n">03</span><div><h3>Validator realtime</h3><p>URL bersarang dibuka, cuma nilai <span class="mono">oobCode</span> diambil.</p></div></li>
-      <li class="rv" style="--d:150ms"><span class="n">04</span><div><h3>Force inject</h3><p>Payload diteruskan ke <span class="mono">verifyPurchase</span> dengan order id.</p></div></li>
+      <li class="rv" style="--d:150ms"><span class="n">04</span><div><h3>Force inject</h3><p>Payload diteruskan ke <span class="mono">verifyPurchase</span>.</p></div></li>
       <li class="rv" style="--d:200ms"><span class="n">05</span><div><h3>Kuota di server</h3><p>20 / hari, reset 00:00 WIB, nggak bisa diakalin DevTools.</p></div></li>
-      <li class="rv" style="--d:250ms"><span class="n">06</span><div><h3>Premium QRIS</h3><p>Rp3.500 / 30 hari, invoice dipolling sampai lunas.</p></div></li>
+      <li class="rv" style="--d:250ms"><span class="n">06</span><div><h3>Premium QRIS</h3><p>Rp3.500 / 30 hari, invoice Pixpayz, webhook otomatis.</p></div></li>
       <li class="rv" style="--d:300ms"><span class="n">07</span><div><h3>API key bot</h3><p><span class="mono">am_&lt;48 hex&gt;</span> lewat <span class="mono">x-api-key</span>, bisa dirotasi.</p></div></li>
-      <li class="rv" style="--d:350ms"><span class="n">08</span><div><h3>Riwayat &amp; CSV</h3><p>Per perangkat, bisa diekspor buat pembukuan.</p></div></li>
-      <li class="rv" style="--d:400ms"><span class="n">09</span><div><h3>Panel owner</h3><p>Statistik global, grant manual, banner, maintenance.</p></div></li>
-      <li class="rv" style="--d:450ms"><span class="n">10</span><div><h3>Token di server</h3><p><span class="mono">ALIGHT_TOKEN</span>, <span class="mono">JWT_SECRET</span>, <span class="mono">PIXPAYZ_API_KEY</span> sebagai env.</p></div></li>
+      <li class="rv" style="--d:350ms"><span class="n">08</span><div><h3>Temp mail</h3><p>Bikin alamat sendiri, ambil OTP, langsung ke terminal.</p></div></li>
     </ol>
   </section>
 
   <section class="sec" id="cara">
     <div class="sec-head">
       <div><p class="lbl rv">02 — cara kerja</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Empat langkah, dua kegagalan.</h2></div>
-      <p class="lbl rv" style="max-width:18ch;--d:90ms">kalau gagal, terminal bilang di mana</p>
     </div>
     <ol class="steps">
-      <li class="rv"><span class="n serif">1</span><h3>Masuk atau API key</h3><p>Password, OTP 6 digit, atau header key.</p></li>
+      <li class="rv"><span class="n serif">1</span><h3>Masuk atau API key</h3><p>Daftar, password, atau OTP 6 digit.</p></li>
       <li class="rv" style="--d:70ms"><span class="n serif">2</span><h3>Email target</h3><p>Magic link dikirim ke inbox.</p></li>
       <li class="rv" style="--d:140ms"><span class="n serif">3</span><h3>Tempel link utuh</h3><p>Parser ambil oobCode-nya saja.</p></li>
-      <li class="rv" style="--d:210ms"><span class="n serif">4</span><h3>Force inject</h3><p>Kuota naik, struk dan riwayat tercatat.</p></li>
+      <li class="rv" style="--d:210ms"><span class="n serif">4</span><h3>Force inject</h3><p>Kuota naik, riwayat tercatat.</p></li>
     </ol>
-    <div class="errbox rv">Sesi atau key nggak valid → <code>401 LOGIN_REQUIRED</code>. Kuota habis → <code>429 QUOTA_EXCEEDED</code>. Dua-duanya muncul di terminal, bukan diem.</div>
+    <div class="errbox rv">Sesi nggak valid → <code>401 LOGIN_REQUIRED</code>. Kuota habis → <code>429 QUOTA_EXCEEDED</code>.</div>
   </section>
 
   <section class="sec" id="harga">
@@ -99,7 +95,7 @@
       <div class="plan rv">
         <h3>Free</h3>
         <p class="price">Rp0 <small>/ selamanya</small></p>
-        <ul><li>20 inject / hari</li><li>Semua modul lab</li><li>Tanpa API key</li></ul>
+        <ul><li>20 inject / hari</li><li>Temp mail &amp; shell</li><li>Tanpa API key</li></ul>
         <button class="btn btn-ghost" type="button" id="plan-free">mulai gratis</button>
       </div>
       <div class="plan hot rv" style="--d:80ms">
@@ -150,14 +146,6 @@
       </div>
       <div class="term" id="term" aria-live="polite"></div>
     </div>
-    <div class="tabs rv" role="tablist">
-      <button role="tab" aria-selected="true" data-code="js">node</button>
-      <button role="tab" aria-selected="false" data-code="py">python</button>
-      <button role="tab" aria-selected="false" data-code="curl">curl</button>
-      <button role="tab" aria-selected="false" data-code="php">php</button>
-    </div>
-    <pre id="code"></pre>
-    <p class="note">Endpoint inject butuh sesi login atau API key aktif.</p>
   </section>
 
   <section class="sec" id="antrian">
@@ -178,58 +166,28 @@
 
   <section class="sec" id="lab">
     <div class="sec-head">
-      <div><p class="lbl rv">06 — lab workspace</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Satu endpoint, tujuh modul.</h2></div>
-      <p class="lbl rv" style="max-width:20ch;--d:90ms">semua lewat /api/lab</p>
+      <div><p class="lbl rv">06 — lab</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Bantu alur inject.</h2></div>
     </div>
     <div class="labtabs" role="tablist">
-      <button role="tab" aria-selected="true" data-pane="shell">shell</button>
-      <button role="tab" aria-selected="false" data-pane="dl">downloader</button>
-      <button role="tab" aria-selected="false" data-pane="media">media</button>
-      <button role="tab" aria-selected="false" data-pane="manga">manga</button>
-      <button role="tab" aria-selected="false" data-pane="musik">musik</button>
-      <button role="tab" aria-selected="false" data-pane="mail">temp mail</button>
+      <button role="tab" aria-selected="true" data-pane="mail">temp mail</button>
+      <button role="tab" aria-selected="false" data-pane="shell">shell</button>
     </div>
-    <div class="pane" id="pane-shell">
-      <div class="fieldrow" style="margin-bottom:8px">
-        <select id="sh-lang" class="w150" aria-label="Bahasa"><option>bash</option><option>node</option><option>python3</option><option>php</option><option>go</option></select>
-        <span class="lbl">timeout 12 detik · maks 6 file</span>
-      </div>
-      <textarea id="sh-code" placeholder="echo hello" aria-label="Kode"></textarea>
-      <div class="term term-sm" id="sh-out"></div>
-    </div>
-    <div class="pane" id="pane-dl" hidden>
-      <div class="chips"><span>tiktok</span><span>youtube</span><span>instagram</span><span>facebook</span><span>x</span><span>spotify</span><span>reddit</span><span>bilibili</span><span>terabox</span></div>
-      <div class="fieldrow">
-        <input id="dl-url" type="text" placeholder="tempel URL" aria-label="URL media">
-        <select id="dl-fmt" class="w90" aria-label="Format"><option>mp4</option><option>mp3</option></select>
-        <button class="btn btn-sm" id="dl-go" type="button">unduh</button>
-      </div>
-      <div class="term term-sm" id="dl-out"></div>
-    </div>
-    <div class="pane" id="pane-media" hidden>
-      <div class="fieldrow">
-        <input id="md-url" type="text" placeholder="URL untuk diproksi / di-resolve" aria-label="URL">
-        <button class="btn btn-sm" id="md-go" type="button">buka</button>
-      </div>
-      <p class="note">Proxy membuang iklan dan script, dukung <span class="mono">Range 206</span> dan <span class="mono">dl=1</span>. Resolver: mediafire, pixeldrain, gdrive, catbox, doodstream.</p>
-      <div class="term term-sm" id="md-out"></div>
-    </div>
-    <div class="pane" id="pane-manga" hidden>
-      <div class="chips"><span>mangadex</span><span>comick</span><span>komikindo</span><span>komiku</span><span>kiryuu</span><span>komikcast</span><span>asura</span></div>
-      <div class="fieldrow"><input id="mg-q" type="text" placeholder="judul manga" aria-label="Judul"><button class="btn btn-sm" id="mg-go" type="button">cari</button></div>
-      <div class="term term-sm" id="mg-out"></div>
-    </div>
-    <div class="pane" id="pane-musik" hidden>
-      <div class="fieldrow"><input id="ms-q" type="text" placeholder="judul atau artis" aria-label="Lagu"><button class="btn btn-sm" id="ms-go" type="button">cari</button></div>
-      <div class="term term-sm" id="ms-out"></div>
-    </div>
-    <div class="pane" id="pane-mail" hidden>
+    <div class="pane" id="pane-mail">
       <div class="fieldrow" style="margin-bottom:8px">
         <select id="ml-prov" class="w150" aria-label="Provider"><option>auto</option><option>mailtm</option><option>mailgw</option><option>dropmail</option><option>guerrilla</option><option>yopmail</option><option>mailsac</option></select>
         <span class="lbl">17 provider · failover</span>
       </div>
       <div class="addr"><span id="addr">—</span><button class="btn btn-ghost btn-sm" type="button" id="newmail">alamat baru</button></div>
       <div class="term term-sm" id="ml-out"></div>
+    </div>
+    <div class="pane" id="pane-shell" hidden>
+      <div class="fieldrow" style="margin-bottom:8px">
+        <select id="sh-lang" class="w150" aria-label="Bahasa"><option>bash</option><option>node</option><option>python3</option></select>
+        <span class="lbl">timeout 12 detik</span>
+      </div>
+      <textarea id="sh-code" placeholder="echo hello" aria-label="Kode"></textarea>
+      <div class="term term-sm" id="sh-out"></div>
+      <button class="btn btn-sm" id="sh-go" type="button" style="margin-top:8px">jalankan</button>
     </div>
   </section>
 
@@ -245,6 +203,7 @@
           <div class="tabs tabs-flat">
             <button role="tab" aria-selected="true" data-auth="pw">password</button>
             <button role="tab" aria-selected="false" data-auth="otp">otp 6 digit</button>
+            <button role="tab" aria-selected="false" data-auth="reg">daftar</button>
           </div>
           <div id="auth-pw" class="mt10">
             <div class="fieldrow mb7"><input type="text" id="pw-em" placeholder="email" aria-label="Email"></div>
@@ -254,15 +213,19 @@
             <div class="fieldrow mb7"><input type="text" id="otp-em" placeholder="email" aria-label="Email"><button class="btn btn-sm" id="otp-send" type="button">kirim kode</button></div>
             <div class="fieldrow" id="otp-row" hidden><input type="text" id="otp-code" placeholder="6 digit" maxlength="6" aria-label="Kode"><button class="btn btn-sm" id="otp-go" type="button">verifikasi</button></div>
           </div>
+          <div id="auth-reg" class="mt10" hidden>
+            <div class="fieldrow mb7"><input type="text" id="reg-em" placeholder="email" aria-label="Email"></div>
+            <div class="fieldrow"><input type="password" id="reg-pass" placeholder="password min 6" aria-label="Password"><button class="btn btn-sm" id="reg-go" type="button">daftar</button></div>
+          </div>
           <span class="err" id="auth-err"></span>
-          <p class="note">Sesi JWT <span class="mono">HttpOnly</span> 30 hari. OTP: 3 / jam per email, 5 percobaan.</p>
+          <p class="note">Sesi JWT <span class="mono">HttpOnly</span> 30 hari. OTP: 3 / jam per email.</p>
         </div>
         <div id="acct-in" hidden>
           <div class="acct-grid">
             <div class="stat"><dt>email</dt><dd class="dd-mono" id="ac-em">—</dd></div>
             <div class="stat"><dt>paket</dt><dd id="ac-pak">free</dd></div>
             <div class="stat"><dt>sisa kuota</dt><dd id="ac-q">20</dd></div>
-            <div class="stat"><dt>total user</dt><dd data-count="0" id="ac-users">0</dd></div>
+            <div class="stat"><dt>total user</dt><dd id="ac-users">0</dd></div>
           </div>
           <div class="mt12">
             <div class="progline"><span>kuota hari ini</span><span id="ac-q-txt">20 / 20</span></div>
@@ -291,10 +254,11 @@
           <p class="poll" id="poll">menunggu pembayaran…</p>
         </div>
         <div>
-          <p class="sheet-t">Invoice QRIS · Rp3.500</p>
-          <p class="note" style="margin-top:3px">Pindai dengan e-wallet yang mendukung QRIS. Status dicek tiap 3 detik, kedaluwarsa 3 hari.</p>
+          <p class="sheet-t">Invoice QRIS</p>
+          <p class="note" style="margin-top:3px">Pindai dengan e-wallet yang mendukung QRIS. Status dicek tiap 3 detik.</p>
           <div class="fieldrow mt10">
-            <button class="btn btn-sm" type="button" id="pay-cancel">tutup</button>
+            <a class="btn btn-sm" id="pay-link" target="_blank" rel="noopener" hidden>buka link</a>
+            <button class="btn btn-ghost btn-sm" type="button" id="pay-cancel">tutup</button>
           </div>
         </div>
       </div>
@@ -304,12 +268,11 @@
   <section class="sec" id="owner" hidden>
     <div class="sec-head">
       <div><p class="lbl rv">08 — panel owner</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Khusus email owner.</h2></div>
-      <p class="lbl rv" style="max-width:20ch;--d:90ms">akun owner selalu unlimited</p>
     </div>
     <div class="rv">
       <div class="acct-grid mb12">
-        <div class="stat"><dt>total user</dt><dd data-count="0" id="ow-users">0</dd></div>
-        <div class="stat"><dt>inject hari ini</dt><dd data-count="0" id="ow-today">0</dd></div>
+        <div class="stat"><dt>total user</dt><dd id="ow-users">0</dd></div>
+        <div class="stat"><dt>inject hari ini</dt><dd id="ow-today">0</dd></div>
       </div>
       <div class="fieldrow mb8">
         <input id="ow-email" type="text" placeholder="email yang mau di-grant" aria-label="Email grant">
@@ -363,12 +326,11 @@
       <div><p class="lbl rv">10 — pertanyaan</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Hal yang sering ditanya.</h2></div>
     </div>
     <div class="faq">
-      <details class="rv"><summary>Ini legal atau bukan?</summary><p>Metodenya meniru alur verifikasi pembelian dari aplikasi resmi, jadi akun terbaca premium di Alight Motion. Risikonya: kalau Google atau Alight mengubah skema, endpoint bisa berhenti sampai diperbaiki.</p></details>
-      <details class="rv"><summary>Kenapa ada limit 20x sehari?</summary><p>Biar server nggak kebanjiran dan biaya token tetap wajar. Reset 00:00 WIB.</p></details>
-      <details class="rv"><summary>Premium aktif otomatis setelah bayar?</summary><p>Ya, status berubah dalam beberapa detik karena halaman mengecek sendiri.</p></details>
-      <details class="rv"><summary>Email magic link nggak masuk?</summary><p>Cek spam, tunggu 1–2 menit, kirim ulang. Beberapa domain kantor memblokir pengirim pihak ketiga.</p></details>
-      <details class="rv"><summary>Link yang ditempel bentuknya aneh, masih bisa?</summary><p>Bisa. Parser mendekode URL, membuka parameter bersarang, dan cuma mengambil <span class="mono">oobCode</span>.</p></details>
-      <details class="rv"><summary>Bisa dipakai buat jualan?</summary><p>Itu tujuan fitur antrian dan order id urut. Pakai mode urut dan ekspor CSV buat pembukuan.</p></details>
+      <details class="rv"><summary>Ini legal atau bukan?</summary><p>Meniru alur verifikasi pembelian aplikasi resmi. Kalau skema Google atau Alight berubah, endpoint bisa berhenti sampai diperbaiki.</p></details>
+      <details class="rv"><summary>Kenapa ada limit 20x sehari?</summary><p>Biar server nggak kebanjiran. Reset 00:00 WIB.</p></details>
+      <details class="rv"><summary>Premium aktif otomatis?</summary><p>Ya, webhook Pixpayz menandai lunas lalu premium naik sendiri.</p></details>
+      <details class="rv"><summary>Email magic link nggak masuk?</summary><p>Cek spam, tunggu 1–2 menit, kirim ulang.</p></details>
+      <details class="rv"><summary>Link yang ditempel aneh, masih bisa?</summary><p>Bisa. Parser cuma mengambil nilai <span class="mono">oobCode</span>.</p></details>
     </div>
   </section>
 
@@ -376,15 +338,15 @@
     <div class="foot-top">
       <div>
         <a class="brand" href="#atas"><span class="mark serif">z</span>ZUKAI TERMINAL</a>
-        <p>Terminal aktivasi premium. Frontend satu file, tanpa framework, tanpa build step.</p>
+        <p>Terminal aktivasi premium. Tanpa framework, tanpa build step.</p>
       </div>
       <div class="foot-links">
         <a href="#konsol">konsol</a><a href="#antrian">antrian</a><a href="#akun">akun</a>
         <a href="https://github.com/kyedeveloper/am-premium">repo</a>
       </div>
     </div>
-    <p class="fine">© 2026 ZUKAI DEVELOPER · v9.0.1 — bukan produk resmi Alight Creative.</p>
+    <p class="fine">© 2026 ZUKAI DEVELOPER — bukan produk resmi Alight Creative.</p>
   </footer>
 </div>
 </body>
-                                            </html>
+  </html>
