@@ -1,750 +1,390 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>VESPERA — Alight Motion Premium Terminal</title>
-<meta name="description" content="Terminal serverless aktivasi Alight Motion Premium. Bulk dispatch, validator OOB, downloader, temp mail, manga, musik.">
-<meta name="theme-color" content="#120e1c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23120e1c'/%3E%3Cpath d='M26 26h13l11 30 11-30h13L57 76H43z' fill='%238b5cf6'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUKAI TERMINAL — aktivasi premium Alight Motion</title>
+<meta name="description" content="Dua kolom, satu tombol. Magic link dispatch, antrian massal, lab workspace, kuota di server.">
+<meta name="theme-color" content="#ece8de">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/app.js" defer></script>
 </head>
-<body data-view="home" class="booting">
+<body>
+<div class="vp" id="vp" data-theme="light" data-accent="violet">
+  <div class="toastbar"><div class="toast" id="toast"></div></div>
+  <div class="announce" id="announce" hidden></div>
 
-<div id="boot" aria-hidden="true">
-  <div class="boot-card">
-    <div class="boot-mark">V</div>
-    <div class="boot-name">VESPERA</div>
-    <div class="boot-bar"><i id="bootFill"></i></div>
-    <div class="boot-meta"><span id="bootPct">0</span>% · <span id="bootStatus">cold start</span></div>
-    <div class="boot-log" id="bootLog"></div>
-  </div>
-</div>
-
-<div id="globalAnnouncement" class="announce" hidden>
-  <div class="wrap">
-    <span><i class="fa-solid fa-bullhorn"></i> <strong id="announcementText"></strong></span>
-    <button id="announceClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-</div>
-
-<div class="aura" aria-hidden="true"></div>
-<div class="dots" aria-hidden="true"></div>
-<div id="scrollBar" aria-hidden="true"></div>
-
-<nav class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a href="/#top" class="brand">
-      <span class="mark">V</span>
-      <span class="brand-tx">VESPERA<small>ALIGHT TERMINAL</small></span>
-    </a>
-    <div class="links">
-      <a href="/#fitur">Fitur</a>
-      <a href="/#tutorial">Tutorial</a>
-      <a href="/#harga">Harga</a>
-      <a href="/#terminal">Terminal</a>
-      <a href="/#faq">FAQ</a>
-    </div>
-    <div class="tools">
-      <button class="ibtn" id="themeBtn" aria-label="Ganti tema"><i class="fa-solid fa-moon"></i></button>
-      <button class="kbd-hint" id="palHint"><i class="fa-solid fa-magnifying-glass"></i><kbd>Ctrl</kbd><kbd>K</kbd></button>
-      <button class="ibtn" id="soundBtn" aria-pressed="false" aria-label="Suara"><i class="fa-solid fa-volume-xmark"></i></button>
-      <button class="acc-btn" id="accBtn"><i class="fa-solid fa-user"></i><span id="accLabel">Masuk</span></button>
-      <button class="btn btn-solid btn-sm" id="navStart"><i class="fa-solid fa-bolt"></i><span>Mulai</span></button>
-      <button class="burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="/#fitur"><i class="fa-solid fa-layer-group"></i> Fitur</a>
-    <a href="/#harga"><i class="fa-solid fa-tags"></i> Harga</a>
-    <a href="/#terminal"><i class="fa-solid fa-terminal"></i> Terminal</a>
-    <a href="/#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
-  </div>
-</nav>
-
-<nav class="dock" id="dock">
-  <button data-view="home"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
-  <button data-view="manga"><i class="fa-solid fa-book-open"></i><span>Manga</span></button>
-  <button data-view="music"><i class="fa-solid fa-music"></i><span>Musik</span></button>
-  <button data-view="lab"><i class="fa-solid fa-flask"></i><span>Lab</span></button>
-  <button data-view="akun"><i class="fa-solid fa-user-gear"></i><span>Akun</span></button>
-</nav>
-
-<div class="wrap" id="top">
-
-  <header class="hero">
-    <div class="hero-card">
-      <div class="hero-body">
-        <span class="kicker"><i class="fa-solid fa-bolt"></i> serverless edge</span>
-        <h1>Alight Motion <em>Premium</em> dalam dua langkah.</h1>
-        <p class="typed-line" id="typed">&gt; magic link dispatch_</p>
-        <p class="hero-sub">Kirim magic link, tempel OOB code, inject. Plus antrian bulk, downloader, temp mail, reader manga, dan musik di satu terminal.</p>
-        <div class="hero-cta">
-          <button class="btn btn-solid" id="heroStart"><i class="fa-solid fa-bolt"></i> Buka Terminal</button>
-          <button class="btn btn-soft" data-go="manga"><i class="fa-solid fa-book-open"></i> Manga</button>
-          <button class="btn btn-ghost" data-go="lab"><i class="fa-solid fa-flask"></i> Lab</button>
-        </div>
-        <div class="stat-row">
-          <div class="stat"><b data-count="80" data-suffix=".000+">0</b><small>Inject Sukses</small></div>
-          <div class="stat"><b data-count="256">0</b><small>Bit AES</small></div>
-          <div class="stat"><b data-count="100" data-suffix=".000+">0</b><small>Pengguna</small></div>
-          <div class="stat"><b data-count="20" data-suffix="x / hari">0</b><small>Limit Free</small></div>
-        </div>
-      </div>
-      <div class="media">
-        <video id="bannerVideo" autoplay muted playsinline loop preload="metadata">
-          <source src="/video1.mp4" type="video/mp4">
-        </video>
-        <div class="media-top">
-          <span class="chip live"><span class="dot"></span>System Active</span>
-          <button class="chip" id="qrChip"><i class="fa-solid fa-qrcode"></i> QR</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span><i>◆</i> SERVERLESS EDGE</span><span><i>◆</i> BULK DISPATCH</span><span><i>◆</i> OOB VALIDATOR</span>
-      <span><i>◆</i> MANGA READER</span><span><i>◆</i> TEMP MAIL</span><span><i>◆</i> MUSIK</span><span><i>◆</i> OPEN SOURCE</span>
-      <span><i>◆</i> SERVERLESS EDGE</span><span><i>◆</i> BULK DISPATCH</span><span><i>◆</i> OOB VALIDATOR</span>
-      <span><i>◆</i> MANGA READER</span><span><i>◆</i> TEMP MAIL</span><span><i>◆</i> MUSIK</span><span><i>◆</i> OPEN SOURCE</span>
+  <div class="top">
+    <a class="brand" href="#atas"><span class="mark serif">z</span>ZUKAI TERMINAL<small id="ver">v9.0.1</small></a>
+    <nav class="nav">
+      <a href="#kapabilitas">kapabilitas</a>
+      <a href="#konsol">konsol</a>
+      <a href="#lab">lab</a>
+      <a href="#akun">akun</a>
+      <a href="#faq">faq</a>
+    </nav>
+    <div class="topr">
+      <span class="chip" id="mtchip" hidden><i class="dot warn"></i>maintenance</span>
+      <span class="chip"><i class="dot"></i>asia-se-01</span>
+      <button class="tgl" id="tgl" aria-label="Ganti tema">◐</button>
     </div>
   </div>
 
-  <section id="fitur">
-    <div class="sec-head reveal">
-      <span class="kicker"><i class="fa-solid fa-layer-group"></i> kapabilitas</span>
-      <h2>Dibangun buat dipakai, bukan dipamerin.</h2>
-      <p>Tiap bagian punya satu tugas jelas. Nol kredensial nyangkut di frontend.</p>
-    </div>
-    <div class="tiles">
-      <div class="tile reveal" style="--h:265">
-        <div class="tile-ic"><i class="fa-solid fa-paper-plane"></i></div>
-        <h3>Magic Link Dispatch</h3>
-        <p>Kirim email verifikasi lewat <code>/api/magic-link</code>.</p>
+  <section class="hero" id="atas">
+    <div>
+      <p class="lbl rv">am premium · terminal aktivasi</p>
+      <h1 class="serif rv" style="--d:60ms">Dua kolom.<br><em>satu tombol.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 3, 96 2, 142 4 C 168 5, 186 6, 198 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" pathLength="1"/></svg></em></h1>
+      <p class="lead rv" style="--d:120ms">Ketik email, tempel link, jalankan. Semua logika berat di server — <b>nol token di frontend</b>, kuota dihitung di Redis.</p>
+      <div class="cta rv" style="--d:180ms">
+        <a class="btn" href="#konsol">buka terminal <span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#cara">cara kerja</a>
       </div>
-      <div class="tile reveal" style="--h:320">
-        <span class="tag-new">Baru</span>
-        <div class="tile-ic"><i class="fa-solid fa-layer-group"></i></div>
-        <h3>Bulk Antrian</h3>
-        <p>Tempel puluhan email sekaligus, status per baris jelas.</p>
-      </div>
-      <div class="tile reveal" style="--h:190">
-        <span class="tag-new">Revamp</span>
-        <div class="tile-ic"><i class="fa-solid fa-book-open"></i></div>
-        <h3>Manga Reader</h3>
-        <p>Auto scroll, auto lanjut, unduh halaman, tandai selesai.</p>
-      </div>
-      <div class="tile reveal" style="--h:35">
-        <div class="tile-ic"><i class="fa-solid fa-music"></i></div>
-        <h3>Musik</h3>
-        <p>Chart harian, pencarian, antrian, dan unduhan MP3.</p>
-      </div>
-      <div class="tile reveal" style="--h:150">
-        <div class="tile-ic"><i class="fa-solid fa-envelope"></i></div>
-        <h3>Temp Mail</h3>
-        <p>Inbox langsung, deteksi OTP otomatis, kirim ke terminal.</p>
-      </div>
-      <div class="tile reveal" style="--h:225">
-        <div class="tile-ic"><i class="fa-solid fa-terminal"></i></div>
-        <h3>Shell Sandbox</h3>
-        <p>VFS lokal, eksekusi kode, curl, dan riwayat perintah.</p>
-      </div>
-      <div class="tile reveal" style="--h:10">
-        <div class="tile-ic"><i class="fa-solid fa-gauge-high"></i></div>
-        <h3>Kuota &amp; Akun</h3>
-        <p>20 inject per hari buat free, tanpa batas buat premium.</p>
-      </div>
-      <div class="tile reveal" style="--h:285">
-        <div class="tile-ic"><i class="fa-solid fa-shield-halved"></i></div>
-        <h3>Token di Server</h3>
-        <p><code>API_KEY</code> dan <code>ALIGHT_TOKEN</code> hidup sebagai env.</p>
+      <div class="meta-row rv" style="--d:240ms">
+        <span>20 inject / hari</span><span>premium rp3.500 / 30 hari</span><span>401 &amp; 429 jelas</span>
       </div>
     </div>
+    <aside class="sess rv" style="--d:200ms">
+      <div class="sess-h"><span>sesi</span><span>secure</span></div>
+      <div class="sess-b">
+        <div class="kv"><span>node</span><span>asia-se-01</span></div>
+        <div class="kv"><span>paket</span><span id="sess-plan">tamu</span></div>
+        <div class="kv"><span>kuota hari ini</span><span id="sess-quota">login dulu</span></div>
+        <div class="bar"><i id="sess-bar" style="width:0%"></i></div>
+        <button class="btn" type="button" id="sess-login">masuk ke akun</button>
+      </div>
+    </aside>
   </section>
 
-  <section id="tutorial">
-    <div class="sec-head reveal">
-      <span class="kicker"><i class="fa-solid fa-book"></i> panduan</span>
-      <h2>Tiga langkah, satu video.</h2>
+  <section class="sec" id="kapabilitas">
+    <div class="sec-head">
+      <div><p class="lbl rv">01 — kapabilitas</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Dibangun buat dipakai, bukan dipamerin.</h2></div>
+      <p class="lbl rv" style="max-width:20ch;--d:90ms">tiap bagian punya satu tugas jelas</p>
     </div>
-    <div class="panel reveal">
-      <div class="panel-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="path">~/vespera/tutorial</span><span class="tag">GUIDE</span></div>
-      <div class="panel-body">
-        <video controls muted playsinline loop class="tut-video">
-          <source src="/tutorial.mp4" type="video/mp4">
-        </video>
-        <div class="gsteps">
-          <div class="gstep"><span class="num">1</span><div><h4>Masuk &amp; atur Order ID</h4><p>Masuk pakai kode email, tentukan format Order ID.</p></div></div>
-          <div class="gstep"><span class="num">2</span><div><h4>Kirim verification link</h4><p>Ketik email target, tekan Transmit.</p></div></div>
-          <div class="gstep"><span class="num">3</span><div><h4>Tempel &amp; inject</h4><p>Salin link dari inbox, tempel, tekan Force Inject.</p></div></div>
-        </div>
-      </div>
-    </div>
+    <ol class="caps">
+      <li class="rv"><span class="n">01</span><div><h3>Magic link dispatch</h3><p><span class="mono">POST /api/magic-link</span> — 40 / jam per IP.</p></div></li>
+      <li class="rv" style="--d:50ms"><span class="n">02</span><div><h3>Bulk antrian</h3><p>Maks 30 email, jeda 1,2 detik, status per baris.</p></div></li>
+      <li class="rv" style="--d:100ms"><span class="n">03</span><div><h3>Validator realtime</h3><p>URL bersarang dibuka, cuma nilai <span class="mono">oobCode</span> diambil.</p></div></li>
+      <li class="rv" style="--d:150ms"><span class="n">04</span><div><h3>Force inject</h3><p>Payload diteruskan ke <span class="mono">verifyPurchase</span> dengan order id.</p></div></li>
+      <li class="rv" style="--d:200ms"><span class="n">05</span><div><h3>Kuota di server</h3><p>20 / hari, reset 00:00 WIB, nggak bisa diakalin DevTools.</p></div></li>
+      <li class="rv" style="--d:250ms"><span class="n">06</span><div><h3>Premium QRIS</h3><p>Rp3.500 / 30 hari, invoice dipolling sampai lunas.</p></div></li>
+      <li class="rv" style="--d:300ms"><span class="n">07</span><div><h3>API key bot</h3><p><span class="mono">am_&lt;48 hex&gt;</span> lewat <span class="mono">x-api-key</span>, bisa dirotasi.</p></div></li>
+      <li class="rv" style="--d:350ms"><span class="n">08</span><div><h3>Riwayat &amp; CSV</h3><p>Per perangkat, bisa diekspor buat pembukuan.</p></div></li>
+      <li class="rv" style="--d:400ms"><span class="n">09</span><div><h3>Panel owner</h3><p>Statistik global, grant manual, banner, maintenance.</p></div></li>
+      <li class="rv" style="--d:450ms"><span class="n">10</span><div><h3>Token di server</h3><p><span class="mono">ALIGHT_TOKEN</span>, <span class="mono">JWT_SECRET</span>, <span class="mono">PIXPAYZ_API_KEY</span> sebagai env.</p></div></li>
+    </ol>
   </section>
 
-  <section id="harga">
-    <div class="sec-head reveal">
-      <span class="kicker"><i class="fa-solid fa-tags"></i> harga</span>
-      <h2>Gratis buat coba, murah buat harian.</h2>
+  <section class="sec" id="cara">
+    <div class="sec-head">
+      <div><p class="lbl rv">02 — cara kerja</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Empat langkah, dua kegagalan.</h2></div>
+      <p class="lbl rv" style="max-width:18ch;--d:90ms">kalau gagal, terminal bilang di mana</p>
     </div>
-    <div class="price-grid">
-      <div class="price">
+    <ol class="steps">
+      <li class="rv"><span class="n serif">1</span><h3>Masuk atau API key</h3><p>Password, OTP 6 digit, atau header key.</p></li>
+      <li class="rv" style="--d:70ms"><span class="n serif">2</span><h3>Email target</h3><p>Magic link dikirim ke inbox.</p></li>
+      <li class="rv" style="--d:140ms"><span class="n serif">3</span><h3>Tempel link utuh</h3><p>Parser ambil oobCode-nya saja.</p></li>
+      <li class="rv" style="--d:210ms"><span class="n serif">4</span><h3>Force inject</h3><p>Kuota naik, struk dan riwayat tercatat.</p></li>
+    </ol>
+    <div class="errbox rv">Sesi atau key nggak valid → <code>401 LOGIN_REQUIRED</code>. Kuota habis → <code>429 QUOTA_EXCEEDED</code>. Dua-duanya muncul di terminal, bukan diem.</div>
+  </section>
+
+  <section class="sec" id="harga">
+    <div class="sec-head">
+      <div><p class="lbl rv">03 — harga</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Gratis buat coba, murah buat harian.</h2></div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
         <h3>Free</h3>
-        <div class="num">Rp0 <small>/ selamanya</small></div>
-        <ul>
-          <li><i class="fa-solid fa-check"></i>20 inject / hari</li>
-          <li><i class="fa-solid fa-check"></i>Semua tab media + lab</li>
-          <li class="no"><i class="fa-solid fa-xmark"></i>Tanpa API key</li>
-        </ul>
-        <button class="btn btn-soft btn-block" id="priceFree">Buat akun</button>
+        <p class="price">Rp0 <small>/ selamanya</small></p>
+        <ul><li>20 inject / hari</li><li>Semua modul lab</li><li>Tanpa API key</li></ul>
+        <button class="btn btn-ghost" type="button" id="plan-free">mulai gratis</button>
       </div>
-      <div class="price hot">
-        <span class="tagp">Unlimited</span>
-        <h3>Premium</h3>
-        <div class="num">Rp3.500 <small>/ 30 hari</small></div>
-        <ul>
-          <li><i class="fa-solid fa-check"></i>Inject tanpa batas</li>
-          <li><i class="fa-solid fa-check"></i>API key buat bot</li>
-          <li><i class="fa-solid fa-check"></i>Bayar QRIS otomatis</li>
-        </ul>
-        <button class="btn btn-solid btn-block" id="pricePrem">Upgrade</button>
+      <div class="plan hot rv" style="--d:80ms">
+        <h3>Premium <span>30 hari</span></h3>
+        <p class="price">Rp3.500 <small>/ bulan</small></p>
+        <ul><li>Inject tanpa batas</li><li>API key buat bot</li><li>QRIS, aktif otomatis</li></ul>
+        <button class="btn" type="button" id="plan-prem">ambil premium</button>
       </div>
     </div>
   </section>
 
-  <section id="terminal">
-    <div class="sec-head reveal">
-      <span class="kicker"><i class="fa-solid fa-terminal"></i> live console</span>
-      <h2>Terminal aktivasi</h2>
-      <p>Dua langkah. Isi email, ambil link dari inbox, tempel, jalankan.</p>
+  <section class="sec" id="konsol">
+    <div class="sec-head">
+      <div><p class="lbl rv">04 — live console</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Terminal aktivasi.</h2></div>
+      <p class="lbl rv" style="max-width:20ch;--d:90ms">order id jadi jejak aktivasi</p>
     </div>
-
-    <div class="panel reveal">
-      <div class="panel-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="path">~/vespera/injector</span><span class="tag">SECURE</span></div>
-      <div class="microbar">
-        <span>NODE <b>ASIA-SE-01</b></span>
-        <span>PING <b id="pingLive">14ms</b></span>
-        <span>SESSION <b id="sessId">—</b></span>
+    <div class="console rv">
+      <div class="cbar">
+        <span class="l">~/zukai/injector</span>
+        <span class="l"><span id="cbar-quota">kuota —</span><span>secure</span></span>
       </div>
-      <div class="panel-body">
-        <div class="panel-tools">
-          <button class="tool-btn" id="btnQueue"><i class="fa-solid fa-layer-group"></i> Antrian <span class="cnt" id="qCount">0</span></button>
-          <button class="tool-btn" id="btnHistory"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat <span class="cnt" id="hCount">0</span></button>
-          <button class="tool-btn" id="btnQuickMail"><i class="fa-solid fa-envelope"></i> Temp mail</button>
-        </div>
-
-        <div class="quota-line" id="quotaLine">
-          <span>Kuota hari ini <b id="quotaTxt">login dulu</b></span>
-          <span class="meter"><i id="quotaMeter"></i></span>
-          <button id="quotaUp">Upgrade</button>
-        </div>
-
-        <div class="stats-mini">
-          <span>Hari ini <b id="stOk">0</b> sukses</span>
-          <span><i id="stEr">0</i> gagal</span>
-          <span>Total <b id="stAll">0</b></span>
-        </div>
-
-        <div class="stepper">
-          <div class="stp on" id="stp1"><span class="n">1</span> Magic Link</div>
-          <div class="stp" id="stp2"><span class="n">2</span> Inject</div>
-        </div>
-        <div class="progress"><i id="progFill"></i></div>
-
-        <div class="field">
-          <label class="label" for="orderIdInput">
-            <span>Order ID</span>
-            <span class="seg" id="idSeg">
-              <button class="on" data-mode="rand">Acak</button>
-              <button data-mode="seq">Urut</button>
+      <div class="cbody">
+        <div class="f">
+          <label class="fl" for="oid">order id
+            <span class="seg seg-flat">
+              <button type="button" data-oid="acak" aria-pressed="true">acak</button>
+              <button type="button" data-oid="urut" aria-pressed="false">urut</button>
             </span>
           </label>
-          <div class="input-wrap">
-            <span class="pre"><i class="fa-solid fa-hashtag"></i></span>
-            <input class="inp has-pre" id="orderIdInput" value="Vespera-VIP-0000-">
-          </div>
+          <input id="oid" type="text" value="ZUKAI-VIP-00001" autocomplete="off">
         </div>
+        <div class="f">
+          <label class="fl" for="em">email akun target <b id="valid"></b></label>
+          <input id="em" type="text" placeholder="buyer@email.com" autocomplete="off">
+          <span class="err" id="em-err"></span>
+        </div>
+        <div class="f full">
+          <label class="fl" for="oob">magic link dari inbox — tempel utuh</label>
+          <input id="oob" type="text" placeholder="https://…&amp;oobCode=…" autocomplete="off">
+          <span class="err" id="oob-err"></span>
+        </div>
+        <div class="prog"><i id="pg"></i></div>
+        <div class="cacts">
+          <button class="btn" id="transmit" type="button">transmit</button>
+          <button class="btn btn-ghost" id="inject" type="button" disabled>force inject</button>
+          <span class="lbl" id="hint">mulai dari email target</span>
+        </div>
+      </div>
+      <div class="term" id="term" aria-live="polite"></div>
+    </div>
+    <div class="tabs rv" role="tablist">
+      <button role="tab" aria-selected="true" data-code="js">node</button>
+      <button role="tab" aria-selected="false" data-code="py">python</button>
+      <button role="tab" aria-selected="false" data-code="curl">curl</button>
+      <button role="tab" aria-selected="false" data-code="php">php</button>
+    </div>
+    <pre id="code"></pre>
+    <p class="note">Endpoint inject butuh sesi login atau API key aktif.</p>
+  </section>
 
-        <div id="step1" class="step-pane">
-          <div class="field">
-            <label class="label" for="emailInput">Email akun target</label>
-            <div class="input-wrap">
-              <span class="pre"><i class="fa-solid fa-envelope"></i></span>
-              <input class="inp has-pre" type="email" id="emailInput" placeholder="buyer@email.com" autocomplete="email">
+  <section class="sec" id="antrian">
+    <div class="sec-head">
+      <div><p class="lbl rv">05 — bulk antrian</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Tempel banyak, jalan berurutan.</h2></div>
+      <p class="lbl rv" style="max-width:20ch;--d:90ms">maks 30 email · jeda 1,2 detik</p>
+    </div>
+    <div class="rv">
+      <textarea id="qin" placeholder="buyer1@email.com&#10;buyer2@email.com" aria-label="Daftar email"></textarea>
+      <div class="fieldrow" style="margin-top:9px">
+        <button class="btn" id="qstart" type="button">antrikan</button>
+        <button class="btn btn-ghost" id="qclear" type="button">kosongkan</button>
+        <span class="lbl" id="qcount" style="margin-left:auto">0 / 30 baris</span>
+      </div>
+      <div class="qwrap" id="qwrap"><p class="qempty">Belum ada antrian. Baris gagal bisa dicoba ulang sendiri.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="lab">
+    <div class="sec-head">
+      <div><p class="lbl rv">06 — lab workspace</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Satu endpoint, tujuh modul.</h2></div>
+      <p class="lbl rv" style="max-width:20ch;--d:90ms">semua lewat /api/lab</p>
+    </div>
+    <div class="labtabs" role="tablist">
+      <button role="tab" aria-selected="true" data-pane="shell">shell</button>
+      <button role="tab" aria-selected="false" data-pane="dl">downloader</button>
+      <button role="tab" aria-selected="false" data-pane="media">media</button>
+      <button role="tab" aria-selected="false" data-pane="manga">manga</button>
+      <button role="tab" aria-selected="false" data-pane="musik">musik</button>
+      <button role="tab" aria-selected="false" data-pane="mail">temp mail</button>
+    </div>
+    <div class="pane" id="pane-shell">
+      <div class="fieldrow" style="margin-bottom:8px">
+        <select id="sh-lang" class="w150" aria-label="Bahasa"><option>bash</option><option>node</option><option>python3</option><option>php</option><option>go</option></select>
+        <span class="lbl">timeout 12 detik · maks 6 file</span>
+      </div>
+      <textarea id="sh-code" placeholder="echo hello" aria-label="Kode"></textarea>
+      <div class="term term-sm" id="sh-out"></div>
+    </div>
+    <div class="pane" id="pane-dl" hidden>
+      <div class="chips"><span>tiktok</span><span>youtube</span><span>instagram</span><span>facebook</span><span>x</span><span>spotify</span><span>reddit</span><span>bilibili</span><span>terabox</span></div>
+      <div class="fieldrow">
+        <input id="dl-url" type="text" placeholder="tempel URL" aria-label="URL media">
+        <select id="dl-fmt" class="w90" aria-label="Format"><option>mp4</option><option>mp3</option></select>
+        <button class="btn btn-sm" id="dl-go" type="button">unduh</button>
+      </div>
+      <div class="term term-sm" id="dl-out"></div>
+    </div>
+    <div class="pane" id="pane-media" hidden>
+      <div class="fieldrow">
+        <input id="md-url" type="text" placeholder="URL untuk diproksi / di-resolve" aria-label="URL">
+        <button class="btn btn-sm" id="md-go" type="button">buka</button>
+      </div>
+      <p class="note">Proxy membuang iklan dan script, dukung <span class="mono">Range 206</span> dan <span class="mono">dl=1</span>. Resolver: mediafire, pixeldrain, gdrive, catbox, doodstream.</p>
+      <div class="term term-sm" id="md-out"></div>
+    </div>
+    <div class="pane" id="pane-manga" hidden>
+      <div class="chips"><span>mangadex</span><span>comick</span><span>komikindo</span><span>komiku</span><span>kiryuu</span><span>komikcast</span><span>asura</span></div>
+      <div class="fieldrow"><input id="mg-q" type="text" placeholder="judul manga" aria-label="Judul"><button class="btn btn-sm" id="mg-go" type="button">cari</button></div>
+      <div class="term term-sm" id="mg-out"></div>
+    </div>
+    <div class="pane" id="pane-musik" hidden>
+      <div class="fieldrow"><input id="ms-q" type="text" placeholder="judul atau artis" aria-label="Lagu"><button class="btn btn-sm" id="ms-go" type="button">cari</button></div>
+      <div class="term term-sm" id="ms-out"></div>
+    </div>
+    <div class="pane" id="pane-mail" hidden>
+      <div class="fieldrow" style="margin-bottom:8px">
+        <select id="ml-prov" class="w150" aria-label="Provider"><option>auto</option><option>mailtm</option><option>mailgw</option><option>dropmail</option><option>guerrilla</option><option>yopmail</option><option>mailsac</option></select>
+        <span class="lbl">17 provider · failover</span>
+      </div>
+      <div class="addr"><span id="addr">—</span><button class="btn btn-ghost btn-sm" type="button" id="newmail">alamat baru</button></div>
+      <div class="term term-sm" id="ml-out"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="akun">
+    <div class="sec-head">
+      <div><p class="lbl rv">07 — akun</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Sesi, kuota, API key.</h2></div>
+      <p class="lbl rv" style="max-width:18ch;--d:90ms">reset tiap 00:00 wib</p>
+    </div>
+    <div class="acct rv">
+      <div class="acct-h"><span>~/zukai/akun</span><span id="acct-badge">private</span></div>
+      <div class="acct-b">
+        <div id="acct-out">
+          <div class="tabs tabs-flat">
+            <button role="tab" aria-selected="true" data-auth="pw">password</button>
+            <button role="tab" aria-selected="false" data-auth="otp">otp 6 digit</button>
+          </div>
+          <div id="auth-pw" class="mt10">
+            <div class="fieldrow mb7"><input type="text" id="pw-em" placeholder="email" aria-label="Email"></div>
+            <div class="fieldrow"><input type="password" id="pw-pass" placeholder="password" aria-label="Password"><button class="btn btn-sm" id="pw-go" type="button">masuk</button></div>
+          </div>
+          <div id="auth-otp" class="mt10" hidden>
+            <div class="fieldrow mb7"><input type="text" id="otp-em" placeholder="email" aria-label="Email"><button class="btn btn-sm" id="otp-send" type="button">kirim kode</button></div>
+            <div class="fieldrow" id="otp-row" hidden><input type="text" id="otp-code" placeholder="6 digit" maxlength="6" aria-label="Kode"><button class="btn btn-sm" id="otp-go" type="button">verifikasi</button></div>
+          </div>
+          <span class="err" id="auth-err"></span>
+          <p class="note">Sesi JWT <span class="mono">HttpOnly</span> 30 hari. OTP: 3 / jam per email, 5 percobaan.</p>
+        </div>
+        <div id="acct-in" hidden>
+          <div class="acct-grid">
+            <div class="stat"><dt>email</dt><dd class="dd-mono" id="ac-em">—</dd></div>
+            <div class="stat"><dt>paket</dt><dd id="ac-pak">free</dd></div>
+            <div class="stat"><dt>sisa kuota</dt><dd id="ac-q">20</dd></div>
+            <div class="stat"><dt>total user</dt><dd data-count="0" id="ac-users">0</dd></div>
+          </div>
+          <div class="mt12">
+            <div class="progline"><span>kuota hari ini</span><span id="ac-q-txt">20 / 20</span></div>
+            <div class="quota"><i id="ac-bar" style="width:100%"></i></div>
+          </div>
+          <div class="mt12">
+            <p class="lbl">api key</p>
+            <div class="keybox mt5">
+              <span id="ac-key">—</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="key-show">lihat</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="key-rot">rotasi</button>
             </div>
-            <div class="err-msg" id="emailErr">Format email tidak valid.</div>
           </div>
-          <button class="btn btn-solid btn-block" id="btnSend"><i class="fa-solid fa-paper-plane"></i><span>Transmit Verification Link</span></button>
-        </div>
-
-        <div id="step2" hidden>
-          <div class="target-box">
-            <div><small>Target</small><b id="targetBuyerDisplay">—</b></div>
-            <i class="fa-solid fa-fingerprint"></i>
-          </div>
-          <div class="field">
-            <label class="label" for="linkInput">Magic link dari inbox <span class="hint">tempel utuh</span></label>
-            <textarea class="inp" id="linkInput" rows="3" placeholder="https://alightcreative.com/login?...&oobCode=..." spellcheck="false"></textarea>
-            <div class="valid-chip" id="validChip"></div>
-            <div class="err-msg" id="linkErr">oobCode tidak ditemukan.</div>
-          </div>
-          <button class="btn btn-solid btn-block" id="btnInject"><i class="fa-solid fa-bolt"></i><span>Force Inject Premium</span></button>
-          <button class="btn btn-plain btn-block" id="btnAbort"><i class="fa-solid fa-rotate-left"></i> Abort / Restart</button>
-        </div>
-
-        <div id="api" class="api-block">
-          <button class="btn btn-ghost btn-block" id="apiToggle"><i class="fa-solid fa-code"></i> API buat bot (multi-bahasa)</button>
-          <div class="codewrap" id="apiDocs">
-            <div class="code-head">
-              <button class="tab on" data-lang="nodejs">Node.js</button>
-              <button class="tab" data-lang="python">Python</button>
-              <button class="tab" data-lang="curl">cURL</button>
-              <button class="copy" id="apiCopy"><i class="fa-regular fa-copy"></i> Copy</button>
-            </div>
-            <pre class="code" data-lang="nodejs"><span class="c">// kirim magic link lalu inject</span>
-<span class="k">const</span> axios = <span class="f">require</span>(<span class="s">'axios'</span>);
-<span class="k">await</span> axios.<span class="f">post</span>(<span class="s">'/api/magic-link'</span>, { email: <span class="s">'buyer@email.com'</span> });
-<span class="k">await</span> axios.<span class="f">post</span>(<span class="s">'/api/inject'</span>, {
-  email: <span class="s">'buyer@email.com'</span>, oobCode: <span class="s">'OOB'</span>, orderId: <span class="s">'VIP-00001'</span>
-}, { headers: { <span class="s">'x-api-key'</span>: <span class="s">'am_xxxxxxxx'</span> } });</pre>
-            <pre class="code" data-lang="python" hidden><span class="c"># sama, versi python</span>
-<span class="k">import</span> requests
-requests.<span class="f">post</span>(<span class="s">"/api/magic-link"</span>, json={<span class="s">"email"</span>:<span class="s">"buyer@email.com"</span>})
-requests.<span class="f">post</span>(<span class="s">"/api/inject"</span>,
-  json={<span class="s">"email"</span>:<span class="s">"buyer@email.com"</span>,<span class="s">"oobCode"</span>:<span class="s">"OOB"</span>,<span class="s">"orderId"</span>:<span class="s">"VIP-00001"</span>},
-  headers={<span class="s">"x-api-key"</span>:<span class="s">"am_xxxxxxxx"</span>})</pre>
-            <pre class="code" data-lang="curl" hidden>curl -X POST <span class="s">"/api/inject"</span> \
- -H <span class="s">"Content-Type: application/json"</span> -H <span class="s">"x-api-key: am_xxxxxxxx"</span> \
- -d <span class="s">'{"email":"buyer@email.com","oobCode":"OOB","orderId":"VIP-00001"}'</span></pre>
-            <div class="code-note"><i class="fa-solid fa-circle-info"></i> Endpoint inject butuh API key aktif.</div>
+          <div class="fieldrow mt11">
+            <button class="btn btn-ghost btn-sm" type="button" id="ac-csv">ekspor csv</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="ac-out-btn">keluar</button>
+            <span class="lbl push-r">inject hari ini <b class="ink" id="ac-today">0</b></span>
           </div>
         </div>
-
-        <div id="statusLog" class="logbox" hidden>
-          <div class="logbox-head"><span class="dot"></span> TERMINAL OUTPUT <button id="logClear"><i class="fa-solid fa-eraser"></i></button></div>
-          <div id="logText"></div>
+      </div>
+    </div>
+    <div id="pay-sheet" hidden class="sheet">
+      <div class="sheet-grid">
+        <div>
+          <img class="qr" id="qr" alt="QRIS" width="104" height="104">
+          <p class="poll" id="poll">menunggu pembayaran…</p>
+        </div>
+        <div>
+          <p class="sheet-t">Invoice QRIS · Rp3.500</p>
+          <p class="note" style="margin-top:3px">Pindai dengan e-wallet yang mendukung QRIS. Status dicek tiap 3 detik, kedaluwarsa 3 hari.</p>
+          <div class="fieldrow mt10">
+            <button class="btn btn-sm" type="button" id="pay-cancel">tutup</button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="faq">
-    <div class="sec-head reveal">
-      <span class="kicker"><i class="fa-solid fa-circle-question"></i> pertanyaan</span>
-      <h2>Hal yang sering ditanya</h2>
+  <section class="sec" id="owner" hidden>
+    <div class="sec-head">
+      <div><p class="lbl rv">08 — panel owner</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Khusus email owner.</h2></div>
+      <p class="lbl rv" style="max-width:20ch;--d:90ms">akun owner selalu unlimited</p>
     </div>
-    <div class="faq reveal" id="faqBox">
-      <div class="faq-item">
-        <button class="faq-q">Ini legal atau bukan?<i class="fa-solid fa-plus"></i></button>
-        <div class="faq-a"><p>Metodenya meniru alur verifikasi pembelian dari aplikasi resmi.</p></div>
+    <div class="rv">
+      <div class="acct-grid mb12">
+        <div class="stat"><dt>total user</dt><dd data-count="0" id="ow-users">0</dd></div>
+        <div class="stat"><dt>inject hari ini</dt><dd data-count="0" id="ow-today">0</dd></div>
       </div>
-      <div class="faq-item">
-        <button class="faq-q">Kenapa ada limit 20x sehari?<i class="fa-solid fa-plus"></i></button>
-        <div class="faq-a"><p>Biar server nggak kebanjiran. Reset 00:00 WIB.</p></div>
+      <div class="fieldrow mb8">
+        <input id="ow-email" type="text" placeholder="email yang mau di-grant" aria-label="Email grant">
+        <select id="ow-days" class="w90" aria-label="Durasi"><option>7</option><option selected>30</option><option>90</option></select>
+        <button class="btn btn-sm" id="grant" type="button">grant</button>
       </div>
-      <div class="faq-item">
-        <button class="faq-q">Data email saya disimpan?<i class="fa-solid fa-plus"></i></button>
-        <div class="faq-a"><p>Email akun disimpan untuk login dan hitung kuota. Riwayat di localStorage.</p></div>
+      <div class="fieldrow mb8">
+        <input id="ow-banner" type="text" placeholder="teks banner pengumuman global" aria-label="Banner">
+        <button class="btn btn-sm" id="banner" type="button">pasang</button>
+      </div>
+      <div class="set-row boxed">
+        <div><h3>Maintenance mode</h3><p>Terminal ditutup buat non-owner.</p></div>
+        <div class="seg">
+          <button type="button" id="mt-off" aria-pressed="true">off</button>
+          <button type="button" id="mt-on" aria-pressed="false">on</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="foot">
-      <p>VESPERA CORE v9.0.0 © 2026</p>
+  <section class="sec" id="pengaturan">
+    <div class="sec-head">
+      <div><p class="lbl rv">09 — pengaturan</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Tampilan dan data lokal.</h2></div>
+    </div>
+    <div class="rv">
+      <div class="set-row">
+        <div><h3>Tema</h3><p>Gelap atau terang.</p></div>
+        <div class="seg"><button type="button" data-theme-set="light" aria-pressed="true">terang</button><button type="button" data-theme-set="dark" aria-pressed="false">gelap</button></div>
+      </div>
+      <div class="set-row">
+        <div><h3>Aksen</h3><p>Violet, cyan, lime, ember.</p></div>
+        <div class="sw">
+          <button type="button" data-accent="violet" aria-pressed="true" style="background:#4f3f86" aria-label="violet"></button>
+          <button type="button" data-accent="cyan" aria-pressed="false" style="background:#1a6a72" aria-label="cyan"></button>
+          <button type="button" data-accent="lime" aria-pressed="false" style="background:#4e6b21" aria-label="lime"></button>
+          <button type="button" data-accent="ember" aria-pressed="false" style="background:#8a4a2b" aria-label="ember"></button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div><h3>Cache lokal</h3><p>Ukuran sekarang <b class="mono" id="cache">0 B</b>.</p></div>
+        <div class="fieldrow" style="gap:7px">
+          <button class="btn btn-ghost btn-sm" type="button" id="exp">ekspor data</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clr">bersihkan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sec-head">
+      <div><p class="lbl rv">10 — pertanyaan</p><h2 class="serif rv" style="margin-top:8px;--d:50ms">Hal yang sering ditanya.</h2></div>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Ini legal atau bukan?</summary><p>Metodenya meniru alur verifikasi pembelian dari aplikasi resmi, jadi akun terbaca premium di Alight Motion. Risikonya: kalau Google atau Alight mengubah skema, endpoint bisa berhenti sampai diperbaiki.</p></details>
+      <details class="rv"><summary>Kenapa ada limit 20x sehari?</summary><p>Biar server nggak kebanjiran dan biaya token tetap wajar. Reset 00:00 WIB.</p></details>
+      <details class="rv"><summary>Premium aktif otomatis setelah bayar?</summary><p>Ya, status berubah dalam beberapa detik karena halaman mengecek sendiri.</p></details>
+      <details class="rv"><summary>Email magic link nggak masuk?</summary><p>Cek spam, tunggu 1–2 menit, kirim ulang. Beberapa domain kantor memblokir pengirim pihak ketiga.</p></details>
+      <details class="rv"><summary>Link yang ditempel bentuknya aneh, masih bisa?</summary><p>Bisa. Parser mendekode URL, membuka parameter bersarang, dan cuma mengambil <span class="mono">oobCode</span>.</p></details>
+      <details class="rv"><summary>Bisa dipakai buat jualan?</summary><p>Itu tujuan fitur antrian dan order id urut. Pakai mode urut dan ekspor CSV buat pembukuan.</p></details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#atas"><span class="mark serif">z</span>ZUKAI TERMINAL</a>
+        <p>Terminal aktivasi premium. Frontend satu file, tanpa framework, tanpa build step.</p>
+      </div>
       <div class="foot-links">
-        <a href="/#top">Atas</a>
-        <button id="footHist">Riwayat</button>
-        <button id="footGuide">Panduan</button>
+        <a href="#konsol">konsol</a><a href="#antrian">antrian</a><a href="#akun">akun</a>
+        <a href="https://github.com/kyedeveloper/am-premium">repo</a>
       </div>
     </div>
+    <p class="fine">© 2026 ZUKAI DEVELOPER · v9.0.1 — bukan produk resmi Alight Creative.</p>
   </footer>
 </div>
-
-<div class="wrap wide" id="labView">
-
-  <div class="lab-head">
-    <span class="mv-title">Lab</span>
-    <div class="slide-switch" id="labSwitch">
-      <span class="knob"></span>
-      <button data-lab="dl" class="on"><i class="fa-solid fa-download"></i> Unduh</button>
-      <button data-lab="mail"><i class="fa-solid fa-envelope"></i> Temp Mail</button>
-      <button data-lab="shell"><i class="fa-solid fa-terminal"></i> Shell</button>
-    </div>
-  </div>
-
-  <div class="lab-stage" id="labStage">
-
-    <div class="pane" data-lab="dl">
-      <div class="panel">
-        <div class="panel-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="path">~/lab/downloader</span><span class="tag">MULTI</span></div>
-        <div class="panel-body">
-          <div class="field">
-            <label class="label" for="dlUrl"><span>URL media</span><button class="linkish" id="dlPaste">tempel</button></label>
-            <div class="input-wrap">
-              <span class="pre"><i class="fa-solid fa-link"></i></span>
-              <input class="inp has-pre" id="dlUrl" placeholder="tiktok · youtube · instagram · x · spotify">
-            </div>
-          </div>
-          <div class="field">
-            <label class="label"><span>Format</span>
-              <span class="seg" id="dlFmtSeg"><button class="on" data-dlfmt="mp4">MP4</button><button data-dlfmt="mp3">MP3</button></span>
-            </label>
-          </div>
-          <div class="row-btns">
-            <button class="btn btn-solid btn-block" id="dlBtn"><i class="fa-solid fa-download"></i><span>Ambil media</span></button>
-            <button class="btn btn-plain" id="dlAddQueue" title="Tambah ke antrian"><i class="fa-solid fa-plus"></i></button>
-          </div>
-          <div id="dlRes"></div>
-          <div id="dlQueue"></div>
-
-          <div class="field" style="margin-top:1rem">
-            <label class="label"><span>Buka link file host / shortlink</span></label>
-            <div class="row-btns">
-              <input class="inp" id="rsUrl" placeholder="mediafire · sfile · pixeldrain · gdrive">
-              <button class="btn btn-soft" id="rsBtn">Buka</button>
-            </div>
-            <div id="rsRes"></div>
-          </div>
-
-          <div id="dlHist"></div>
-          <p class="note">Rantai scraper per platform. Link hasil sementara — segera unduh.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="pane" data-lab="mail">
-      <div class="panel">
-        <div class="panel-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="path">~/lab/tempmail</span><span class="tag">INBOX</span></div>
-        <div class="panel-body">
-          <div class="field">
-            <label class="label" for="mProv"><span>Provider</span><span class="hint">auto pindah kalau mati</span></label>
-            <select class="inp" id="mProv"><option value="auto">Otomatis</option></select>
-          </div>
-          <div class="field">
-            <label class="label"><span>Alamat baru</span></label>
-            <div class="row-btns">
-              <input class="inp" id="mName" placeholder="nama" autocomplete="off">
-              <span class="at">@</span>
-              <select class="inp" id="mDomain"></select>
-            </div>
-          </div>
-          <div class="row-btns">
-            <button class="btn btn-solid btn-block" id="mCreate"><i class="fa-solid fa-plus"></i><span>Buat mailbox</span></button>
-            <button class="btn btn-plain" id="mBulkBtn" title="Generate 10"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
-          </div>
-          <div id="mBulk"></div>
-
-          <div id="mAddrWrap" hidden>
-            <div class="addr-box">
-              <b id="mAddr">—</b>
-              <button class="tool-btn" id="mCopy" title="Salin"><i class="fa-regular fa-copy"></i></button>
-              <button class="tool-btn" id="mNew" title="Alamat baru"><i class="fa-solid fa-rotate"></i></button>
-              <button class="tool-btn" id="mDrop" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-            </div>
-            <div class="inbox-head">
-              <span class="label" style="margin:0"><span>Inbox</span><span class="hint" id="mTimer">auto 12s</span></span>
-              <div class="inbox-acts">
-                <span class="unread" id="mUnread">0 baru</span>
-                <button class="tool-btn" id="mRefresh"><i class="fa-solid fa-rotate"></i> Cek</button>
-              </div>
-            </div>
-            <div id="mList"><div class="q-empty">Belum ada pesan.</div></div>
-            <div class="m-read" id="mRead"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pane" data-lab="shell">
-      <div class="panel">
-        <div class="panel-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="path">vespera@lab:~</span><span class="tag">SANDBOX</span></div>
-        <div class="panel-body">
-          <div class="sh" id="shOut"></div>
-          <div class="sh-in">
-            <span id="shPrompt">vespera:~$</span>
-            <input id="shInput" autocomplete="off" spellcheck="false" placeholder="help buat lihat perintah">
-          </div>
-          <div class="panel-tools" style="margin:.7rem 0 0">
-            <button class="tool-btn" id="shClear">Clear</button>
-            <button class="tool-btn" id="shHelp">Help</button>
-            <button class="tool-btn" id="shReset">Reset FS</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="wrap wide" id="mediaView">
-
-  <div class="pane" data-pane="manga">
-    <div class="mv-bar">
-      <span class="mv-title">Manga</span>
-      <div class="mv-search">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="mgQ" placeholder="Cari judul manga…">
-        <button id="mgSearchBtn">Cari</button>
-      </div>
-      <button class="ibtn" id="mgRefresh" title="Muat ulang"><i class="fa-solid fa-rotate"></i></button>
-    </div>
-    <div class="mv-tabs" id="mgTabs">
-      <button class="on" data-tab="home">Beranda</button>
-      <button data-tab="latest">Update</button>
-      <button data-tab="genre">Genre</button>
-      <button data-tab="fav">Favorit</button>
-      <button data-tab="history">Lanjut</button>
-    </div>
-    <div class="mv-tabs" id="mgSrc"></div>
-    <div id="mgBody"></div>
-  </div>
-
-  <div class="pane" data-pane="music">
-    <div class="mv-bar">
-      <span class="mv-title">Musik</span>
-      <div class="mv-search">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="muQ" placeholder="Cari lagu atau artis…">
-        <button id="muSearchBtn">Cari</button>
-      </div>
-    </div>
-    <div class="mv-tabs" id="muTabs">
-      <button class="on" data-tab="chart">Top Chart</button>
-      <button data-tab="album">Album</button>
-      <button data-tab="fav">Favorit</button>
-      <button data-tab="queue">Antrian</button>
-    </div>
-    <div id="muBody"></div>
-  </div>
-
-  <div class="pane" data-pane="akun">
-    <div class="mv-bar"><span class="mv-title">Akun</span></div>
-
-    <div id="akunGuest" class="panel" hidden>
-      <div class="panel-body center" style="padding:1.6rem">
-        <i class="fa-solid fa-user-lock big-ic"></i>
-        <h3 style="margin:.5rem 0 .3rem">Belum masuk</h3>
-        <button class="btn btn-solid" id="guestLogin">Masuk / Daftar</button>
-      </div>
-    </div>
-
-    <div id="akunBody" hidden>
-      <div class="panel" style="margin-bottom:.6rem">
-        <div class="panel-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="path">~/lab/akun</span><span class="tag">PRIVATE</span></div>
-        <div class="panel-body">
-          <div class="kv-box">
-            <div class="kv"><span>Email</span><b id="acEmail">—</b></div>
-            <div class="kv"><span>Paket</span><b id="acPlan">—</b></div>
-            <div class="kv"><span>Kuota</span><b id="acQuota">—</b></div>
-          </div>
-          <div id="apiLockArea" hidden>
-            <p class="note">Fitur Premium / Owner. Unlock di 25x sukses inject.</p>
-            <div class="mono ok">Progres: <span id="apiProgressText">0/25</span></div>
-          </div>
-          <div id="apiInputArea" hidden>
-            <div class="input-wrap" style="margin-bottom:.4rem">
-              <input class="inp" id="acApiKey" readonly>
-              <button class="post" id="acKeyCopy"><i class="fa-regular fa-copy"></i></button>
-            </div>
-            <button class="btn btn-plain btn-block" id="acKeyNew">Buat / Ganti API key</button>
-          </div>
-          <div id="acAdmin" hidden>
-            <div class="kv-box">
-              <div class="kv"><span>Total user</span><b id="adUsers">—</b></div>
-              <div class="kv"><span>Inject hari ini</span><b id="adToday">—</b></div>
-            </div>
-            <div class="row-btns" style="margin-bottom:.35rem">
-              <input class="inp" id="adEmail" placeholder="email target">
-              <button class="btn btn-soft btn-sm" id="adGrant"><i class="fa-solid fa-crown"></i></button>
-            </div>
-            <input class="inp" id="adAnnounceInput" placeholder="Pengumuman global" style="margin-bottom:.28rem">
-            <div class="row-btns">
-              <button class="btn btn-solid btn-sm btn-block" id="adAnnounce">Kirim</button>
-              <button class="btn btn-plain btn-sm" id="adAnnounceClear">Hapus</button>
-            </div>
-            <button class="btn btn-ghost btn-sm btn-block" style="margin-top:.45rem" id="btnToggleMaint"><span id="maintBtnTxt">Aktifkan Maintenance</span></button>
-          </div>
-          <div id="acOrders"></div>
-        </div>
-        <div class="sheet-foot">
-          <button class="btn btn-plain" id="acLogout">Keluar</button>
-          <button class="btn btn-solid" id="acUpgrade">Upgrade</button>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-bar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="path">~/lab/pengaturan</span><span class="tag">LOCAL</span></div>
-        <div class="panel-body">
-          <div class="set-row"><div class="sl">Tema<small>gelap / terang</small></div><button class="btn btn-plain btn-sm" id="setTheme">Ganti</button></div>
-          <div class="set-row"><div class="sl">Aksen warna</div><div class="acc-switch" id="accSwitch">
-            <button class="c1" data-acc="violet"></button><button class="c2" data-acc="pink"></button><button class="c3" data-acc="mint"></button><button class="c4" data-acc="amber"></button><button class="c5" data-acc="sky"></button>
-          </div></div>
-          <div class="set-row"><div class="sl">Cache lokal</div><b id="cacheSize" class="mono">0 B</b></div>
-          <div class="set-row"><div class="sl">Bersihkan cache</div><button class="btn btn-plain btn-sm" id="clearCache">Bersihkan</button></div>
-          <div class="set-row"><div class="sl">Ekspor data lokal</div><button class="btn btn-plain btn-sm" id="exportLocal">Ekspor</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<nav class="float-nav" id="floatNav">
-  <button data-view="home" class="on"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
-  <button data-view="manga"><i class="fa-solid fa-book-open"></i><span>Manga</span></button>
-  <button data-view="music"><i class="fa-solid fa-music"></i><span>Musik</span></button>
-  <button data-view="lab"><i class="fa-solid fa-flask"></i><span>Lab</span></button>
-</nav>
-
-<div class="playerbar" id="playerbar">
-  <div class="pb-in">
-    <img class="pb-art" id="pbArt" alt="">
-    <div class="pb-tx"><b id="pbTitle">—</b><small id="pbArtist">—</small></div>
-    <button class="pb-btn hide-sm" id="pbShuffle"><i class="fa-solid fa-shuffle"></i></button>
-    <button class="pb-btn" id="pbPrev"><i class="fa-solid fa-backward-step"></i></button>
-    <button class="pb-btn play" id="pbPlay"><i class="fa-solid fa-play"></i></button>
-    <button class="pb-btn" id="pbNext"><i class="fa-solid fa-forward-step"></i></button>
-    <button class="pb-btn hide-sm" id="pbRep"><i class="fa-solid fa-repeat"></i></button>
-    <button class="pb-btn" id="pbDl"><i class="fa-solid fa-download"></i></button>
-    <button class="pb-btn pb-close" id="pbClose"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div class="pb-seek" id="pbSeek"><i id="pbFill"></i></div>
-  <div class="pb-time"><span id="pbCur">0:00</span><span id="pbDur">0:00</span></div>
-  <audio id="muAudio" preload="metadata"></audio>
-</div>
-
-<div id="palette">
-  <div class="pal">
-    <div class="pal-in"><i class="fa-solid fa-magnifying-glass"></i><input id="palInput" placeholder="Cari aksi…"></div>
-    <div class="pal-list" id="palList"></div>
-    <div class="pal-foot"><span>↑↓ navigasi</span><span>↵ jalankan</span><span>esc tutup</span></div>
-  </div>
-</div>
-
-<div class="overlay" id="welcomeSheet"><div class="sheet warn">
-  <div class="sheet-head"><h3><i class="fa-solid fa-satellite-dish"></i> Selamat datang</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body"><p>Panel aktivasi, bukan toko. Butuh akun, email target, dan akses inbox-nya. Temp mail di tab Lab bisa dipakai buat nerima link-nya.</p></div>
-  <div class="sheet-foot"><button class="btn btn-plain" data-close>Nanti</button><button class="btn btn-solid" id="welcomeGo">Gas</button></div>
-</div></div>
-
-<div class="overlay" id="guideSheet"><div class="sheet">
-  <div class="sheet-head"><h3><i class="fa-solid fa-book"></i> Panduan</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body">
-    <div class="gstep"><span class="num">1</span><div><h4>Bikin akun</h4><p>Masuk pakai kode email.</p></div></div>
-    <div class="gstep"><span class="num">2</span><div><h4>Kirim magic link</h4><p>Isi email target, tekan Transmit.</p></div></div>
-    <div class="gstep"><span class="num">3</span><div><h4>Tempel &amp; inject</h4><p>Tempel link, tekan Force Inject.</p></div></div>
-  </div>
-  <div class="sheet-foot"><button class="btn btn-solid btn-block" id="guideGo">Buka Terminal</button></div>
-</div></div>
-
-<div class="overlay" id="confirmSheet"><div class="sheet warn">
-  <div class="sheet-head"><h3><i class="fa-solid fa-triangle-exclamation"></i> Konfirmasi inject</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body"><div class="kv-box">
-    <div class="kv"><span>Email</span><b id="cfEmail">—</b></div>
-    <div class="kv"><span>Order ID</span><b id="cfOrder">—</b></div>
-    <div class="kv"><span>OOB</span><b id="cfOob">—</b></div>
-  </div></div>
-  <div class="sheet-foot"><button class="btn btn-plain" data-close>Batal</button><button class="btn btn-solid" id="cfRun">Jalankan</button></div>
-</div></div>
-
-<div class="overlay" id="successSheet"><div class="sheet accent center">
-  <div class="success-ico"><i class="fa-solid fa-check"></i></div>
-  <div class="sheet-body">
-    <h3 style="margin-top:.55rem">Injection Success</h3>
-    <p class="mono ok">ACCOUNT IS NOW PREMIUM</p>
-    <div class="kv-box" style="text-align:left">
-      <div class="kv"><span>Email</span><b id="successEmail">—</b></div>
-      <div class="kv"><span>Order ID</span><b id="successOrderId">—</b></div>
-    </div>
-  </div>
-  <div class="sheet-foot"><button class="btn btn-plain" id="receiptBtn">Struk</button><button class="btn btn-solid" id="successDone">Selesai</button></div>
-</div></div>
-
-<div class="overlay" id="queueSheet"><div class="sheet wide">
-  <div class="sheet-head"><h3><i class="fa-solid fa-layer-group"></i> Antrian massal</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body">
-    <textarea class="inp" id="queueInput" rows="4" placeholder="a@mail.com&#10;b@mail.com"></textarea>
-    <div id="queueList" style="margin-top:.55rem"><div class="q-empty">Kosong.</div></div>
-  </div>
-  <div class="sheet-foot"><button class="btn btn-plain" id="queueClear">Bersihkan</button><button class="btn btn-plain" id="queueLoad">Muat</button><button class="btn btn-solid" id="btnRunQueue">Kirim Semua</button></div>
-</div></div>
-
-<div class="overlay" id="historySheet"><div class="sheet wide">
-  <div class="sheet-head"><h3><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body"><div id="historyList"><div class="q-empty">Belum ada riwayat.</div></div></div>
-  <div class="sheet-foot"><button class="btn btn-plain" id="histClear">Hapus</button><button class="btn btn-solid" id="histExport">Ekspor CSV</button></div>
-</div></div>
-
-<div class="overlay" id="authSheet"><div class="sheet">
-  <div class="sheet-head"><h3><i class="fa-solid fa-user-shield"></i> Akun</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body">
-    <div id="authCodeFlow">
-      <div id="acStep1">
-        <p class="note">Masuk pakai kode yang dikirim ke email.</p>
-        <input class="inp" type="email" id="acEmailCode" placeholder="kamu@email.com">
-        <div class="err-msg" id="acSendErr"></div>
-        <button class="btn btn-solid btn-block" style="margin-top:.45rem" id="acSendBtn">Kirim Kode</button>
-      </div>
-      <div id="acStep2" hidden>
-        <div class="target-box"><div><small>Kode dikirim ke</small><b id="acTarget">—</b></div></div>
-        <input class="inp code-inp" id="acCode" inputmode="numeric" maxlength="6" placeholder="······">
-        <div class="err-msg" id="acCodeErr"></div>
-        <button class="btn btn-solid btn-block" style="margin-top:.45rem" id="acVerifyBtn">Verifikasi</button>
-        <div class="row-btns" style="margin-top:.35rem">
-          <button class="btn btn-plain btn-sm btn-block" id="acResendBtn">Kirim ulang</button>
-          <button class="btn btn-plain btn-sm btn-block" id="acChangeBtn">Ganti email</button>
-        </div>
-      </div>
-    </div>
-    <div id="authPassFlow" hidden>
-      <div class="auth-tabs"><button class="on" id="tabLogin">Masuk</button><button id="tabReg">Daftar</button></div>
-      <input class="inp" type="email" id="authEmail" placeholder="kamu@email.com" style="margin-bottom:.35rem">
-      <input class="inp" type="password" id="authPass" placeholder="password min 6">
-      <div class="err-msg" id="authErr"></div>
-      <button class="btn btn-solid btn-block" style="margin-top:.45rem" id="authSubmit"><span>Masuk</span></button>
-    </div>
-    <div class="center" style="margin-top:.65rem"><button class="linkish" id="acModeToggle">Masuk pakai password</button></div>
-  </div>
-</div></div>
-
-<div class="overlay" id="upgradeSheet"><div class="sheet accent">
-  <div class="sheet-head"><h3><i class="fa-solid fa-crown"></i> Upgrade Premium</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body">
-    <div class="kv-box"><div class="kv"><span>Harga</span><b>Rp3.500 / 30 hari</b></div><div class="kv"><span>Metode</span><b>QRIS</b></div></div>
-    <div id="payArea"></div>
-  </div>
-  <div class="sheet-foot"><button class="btn btn-solid btn-block" id="payBtn"><span>Buat Invoice QRIS</span></button></div>
-</div></div>
-
-<div class="overlay" id="qrSheet"><div class="sheet">
-  <div class="sheet-head"><h3><i class="fa-solid fa-qrcode"></i> Bagikan</h3><button class="x" data-close><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-body"><div id="qrBox"></div><div class="kv-box"><div class="kv"><span>URL</span><b id="qrUrl">—</b></div></div></div>
-  <div class="sheet-foot"><button class="btn btn-solid btn-block" id="qrCopy">Copy Link</button></div>
-</div></div>
-
-<div class="overlay" id="maintenanceSheet"><div class="sheet warn center">
-  <div style="font-size:2rem;color:var(--amber);margin:1rem 0 .3rem"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-  <div class="sheet-body"><h3>Sistem Maintenance</h3><p>Server sedang diperbarui. Coba lagi sebentar.</p></div>
-  <div class="sheet-foot" id="maintOwnerBypass" hidden><button class="btn btn-ghost btn-block" id="maintBypass">Bypass Owner</button></div>
-</div></div>
-
-<div class="iload" id="injectLoad"><div class="iload-card">
-  <div class="iload-ring"><i class="fa-solid fa-bolt"></i></div>
-  <h3>Force Inject</h3>
-  <p class="note">Jangan tutup tab ini.</p>
-  <div class="iload-bar"><i id="iloadFill"></i></div>
-  <div class="iload-pct"><span id="iloadPct">0</span>%</div>
-</div></div>
-
-<div id="toasts"></div>
-<canvas id="confetti"></canvas>
-<button class="fab" id="fab"><i class="fa-solid fa-bolt"></i></button>
-
-<script src="/assets/app.js" defer></script>
 </body>
-</html>
+                                            </html>
