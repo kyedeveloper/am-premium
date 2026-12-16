@@ -1,14 +1,13 @@
 import { redis } from '../../../lib/db.js';
-import { getUser } from '../../../lib/auth.js';
+import { currentUser } from '../../../lib/auth.js';
 import { isOwner } from '../../../lib/premium.js';
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
-    const text = await redis.get('announcement');
-    return res.status(200).json({ status: 'success', text: text || null });
+    return res.status(200).json({ status: 'success', text: (await redis.get('announcement')) || null });
   }
 
-  const user = await getUser(req);
+  const user = await currentUser(req);
   if (!user) return res.status(401).json({ status: 'error', message: 'LOGIN_REQUIRED' });
   if (!isOwner(user)) return res.status(403).json({ status: 'error', message: 'KHUSUS_OWNER' });
 
